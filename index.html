@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAME STORE | عالم الألعاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#090d18;color:#fff}
+header{
+background:linear-gradient(120deg,#111b35,#182b50);
+padding:22px 6%;display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:15px;
+border-bottom:2px solid #00e5ff
+}
+.logo{font-size:27px;font-weight:900;color:#00e5ff}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.hero{
+padding:75px 20px;text-align:center;
+background:linear-gradient(120deg,#101d39,#172c4c);
+}
+.hero h1{font-size:38px;color:#00e5ff}
+.hero p{color:#c4d0e5;margin:15px 0 25px}
+.btn{
+display:inline-block;background:#00d5ed;color:#07111d;
+padding:12px 25px;border-radius:9px;text-decoration:none;
+font-weight:bold
+}
+section{padding:45px 6%}
+h2{text-align:center;font-size:27px;margin-bottom:25px}
+.search{
+display:block;width:100%;max-width:500px;margin:0 auto 20px;
+padding:14px;border-radius:10px;border:1px solid #263c5d;
+background:#121c30;color:white;font-family:inherit
+}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{
+padding:9px 18px;background:#17243b;color:white;
+border:1px solid #00d5ed;border-radius:20px;cursor:pointer;
+font-family:inherit
+}
+.filters button.active{background:#00d5ed;color:#07111d}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+background:#121b2d;border:1px solid #263a57;
+border-radius:15px;overflow:hidden;transition:.3s
+}
+.card:hover{transform:translateY(-6px);border-color:#00d5ed}
+.card img{width:100%;height:165px;object-fit:cover}
+.card-content{padding:17px}
+.card h3{color:#00d5ed;margin-bottom:8px}
+.card p{color:#bdc9d9;font-size:14px;margin-bottom:13px}
+.card button{
+width:100%;padding:11px;background:#00d5ed;
+border:0;border-radius:8px;font-weight:bold;
+font-family:inherit;cursor:pointer
+}
+.about{text-align:center;background:#111b2d}
+.about p{max-width:650px;margin:auto;color:#c3cede;line-height:2}
+.contact{text-align:center}
+footer{background:#060a12;text-align:center;padding:22px;color:#8293ac}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 GAME STORE</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#games">الألعاب</a>
+<a href="#about">من نحن</a>
+<a href="#contact">تواصل معنا</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>عالم الألعاب بين إيديك</h1>
+<p>اكتشف أحدث الألعاب واستمتع بتجربة تسوق مختلفة</p>
+<a href="#games" class="btn">اكتشف الألعاب الآن</a>
+</div>
+
+<section id="games">
+<h2>🎯 استكشف الألعاب</h2>
+
+<input class="search" id="search" placeholder="ابحث عن لعبة...">
+
+<div class="filters">
+<button class="active" onclick="filterGames('all',this)">الكل</button>
+<button onclick="filterGames('action',this)">أكشن</button>
+<button onclick="filterGames('sport',this)">رياضة</button>
+<button onclick="filterGames('adventure',this)">مغامرات</button>
+<button onclick="filterGames('kids',this)">أطفال</button>
+</div>
+
+<div class="grid" id="gameGrid">
+
+<div class="card" data-category="action" data-name="ألعاب الأكشن">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700" alt="ألعاب أكشن">
+<div class="card-content">
+<h3>ألعاب الأكشن</h3>
+<p>اكتشف مجموعة ألعاب الأكشن والإثارة.</p>
+<button onclick="order('ألعاب الأكشن')">اطلب عبر واتساب</button>
+</div></div>
+
+<div class="card" data-category="sport" data-name="ألعاب رياضية">
+<img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=700" alt="ألعاب رياضية">
+<div class="card-content">
+<h3>ألعاب رياضية</h3>
+<p>عش أجواء المنافسة والتحدي.</p>
+<button onclick="order('ألعاب رياضية')">اطلب عبر واتساب</button>
+</div></div>
+
+<div class="card" data-category="adventure" data-name="ألعاب المغامرات">
+<img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700" alt="ألعاب مغامرات">
+<div class="card-content">
+<h3>ألعاب المغامرات</h3>
+<p>رحلات وتجارب مليئة بالإثارة.</p>
+<button onclick="order('ألعاب المغامرات')">اطلب عبر واتساب</button>
+</div></div>
+
+<div class="card" data-category="kids" data-name="ألعاب الأطفال">
+<img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=700" alt="ألعاب أطفال">
+<div class="card-content">
+<h3>ألعاب الأطفال</h3>
+<p>ألعاب ممتعة تناسب الصغار.</p>
+<button onclick="order('ألعاب الأطفال')">اطلب عبر واتساب</button>
+</div></div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2>من نحن؟</h2>
+<p>
+مرحباً بك في GAME STORE، وجهتك لاكتشاف الألعاب.
+هدفنا تقديم تجربة سهلة لاستعراض الألعاب
+والاستفسار عن المنتجات والتواصل معنا مباشرة.
+</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>📞 تواصل معنا</h2>
+<p>للاستفسار عن الألعاب والطلبات تواصل معنا عبر واتساب.</p>
+<br>
+<a class="btn" href="https://wa.me/201062308030">تواصل عبر واتساب</a>
+</section>
+
+<footer>
+© 2026 GAME STORE - جميع الحقوق محفوظة
+</footer>
+
+<script>
+function order(game){
+let msg="مرحباً، أريد الاستفسار عن: "+game;
+window.open("https://wa.me/201062308030?text="+encodeURIComponent(msg),"_blank");
+}
+
+function filterGames(category,btn){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=(category==='all'||card.dataset.category===category)?'block':'none';
+});
+document.getElementById('search').value='';
+}
+
+document.getElementById('search').addEventListener('input',function(){
+let value=this.value.trim().toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+card.style.display=card.dataset.name.toLowerCase().includes(value)?'block':'none';
+});
+});
+</script>
+</body>
+</html>
